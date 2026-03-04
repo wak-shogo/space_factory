@@ -1,0 +1,279 @@
+:root {
+  --bg: #0a0f16;
+  --panel: #111c2d;
+  --panel-2: #0e1725;
+  --line: #29415f;
+  --accent: #61dafb;
+  --accent-2: #ffb86b;
+  --text: #d8e2f0;
+  --ok: #6be39a;
+  --warn: #ffd76b;
+  --bad: #ff7e7e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 10%, #152743 0%, var(--bg) 55%);
+  color: var(--text);
+  font-family: "Segoe UI", "Noto Sans JP", sans-serif;
+}
+
+#app {
+  display: grid;
+  grid-template-columns: 300px 1fr 300px;
+  grid-template-areas: "left game right";
+  gap: 10px;
+  height: 100vh;
+  padding: 10px;
+}
+
+.left-panel {
+  grid-area: left;
+}
+
+.game-area {
+  grid-area: game;
+}
+
+.right-panel {
+  grid-area: right;
+}
+
+.panel {
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: 0.03em;
+}
+
+.tagline {
+  margin: 4px 0 12px;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.section {
+  margin-bottom: 14px;
+  padding: 10px;
+  border: 1px solid #20334d;
+  border-radius: 8px;
+  background: rgba(3, 10, 18, 0.45);
+}
+
+.section h2 {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: var(--accent-2);
+}
+
+.game-area {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hud,
+.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(8, 14, 22, 0.8);
+  font-size: 0.85rem;
+}
+
+#gameCanvas {
+  margin: 10px 0;
+  width: 100%;
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #060b12;
+  touch-action: none;
+}
+
+.mobile-controls {
+  display: none;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.mobile-pad,
+.mobile-actions {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+.mobile-pad {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.mobile-actions {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.control-btn {
+  border: 1px solid #35567c;
+  border-radius: 10px;
+  background: #16304e;
+  color: var(--text);
+  padding: 10px 8px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  min-height: 44px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.control-btn.action {
+  background: #2d3b5c;
+}
+
+.control-btn:active {
+  transform: scale(0.98);
+  background: #2c4f78;
+}
+
+.key {
+  display: inline-block;
+  border: 1px solid #35567c;
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin-right: 4px;
+  background: #1a2d46;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 0.85rem;
+}
+
+.btn {
+  width: 100%;
+  background: #1a2f4a;
+  color: var(--text);
+  border: 1px solid #35567c;
+  border-radius: 6px;
+  padding: 6px;
+  margin-bottom: 6px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #254367;
+}
+
+.btn.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(97, 218, 251, 0.45) inset;
+}
+
+.muted {
+  color: #9fb3c9;
+}
+
+.ok {
+  color: var(--ok);
+}
+
+.warn {
+  color: var(--warn);
+}
+
+.bad {
+  color: var(--bad);
+}
+
+#log {
+  font-size: 0.8rem;
+  max-height: 230px;
+  overflow-y: auto;
+  line-height: 1.35;
+}
+
+#log div {
+  border-bottom: 1px solid #1f2d42;
+  padding: 3px 0;
+}
+
+@media (max-width: 1200px) {
+  #app {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "game"
+      "left"
+      "right";
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .left-panel,
+  .right-panel {
+    max-height: 36vh;
+  }
+
+  .game-area {
+    min-height: 62vh;
+  }
+
+  #gameCanvas {
+    min-height: 42vh;
+  }
+
+  .controls {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px 12px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .mobile-controls {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  #app {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .panel {
+    padding: 10px;
+  }
+
+  .mobile-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .control-btn {
+    min-height: 46px;
+    font-size: 0.9rem;
+  }
+}

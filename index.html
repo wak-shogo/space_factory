@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Factory: Von Neumann Protocol</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <aside class="panel left-panel">
+      <h1>Space Factory</h1>
+      <p class="tagline">Von Neumann Protocol</p>
+      <div class="section">
+        <h2>機体状態</h2>
+        <div id="playerStats"></div>
+      </div>
+      <div class="section">
+        <h2>所持資源</h2>
+        <div id="inventory"></div>
+      </div>
+      <div class="section">
+        <h2>3Dプリンター</h2>
+        <div id="buildMenu"></div>
+      </div>
+      <div class="section">
+        <h2>機体モジュール</h2>
+        <div id="researchPanel"></div>
+      </div>
+      <div class="section">
+        <h2>セーブデータ</h2>
+        <div id="savePanel"></div>
+      </div>
+      <div class="section">
+        <h2>デバッグ</h2>
+        <div id="debugPanel"></div>
+      </div>
+    </aside>
+
+    <main class="game-area">
+      <header class="hud">
+        <div id="objective"></div>
+        <div id="power"></div>
+        <div id="modeLabel"></div>
+      </header>
+      <canvas id="gameCanvas" width="1280" height="720"></canvas>
+      <section id="mobileControls" class="mobile-controls" aria-label="モバイル操作パネル">
+        <div class="mobile-pad">
+          <button class="control-btn" data-hold-key="w">W 推進</button>
+          <button class="control-btn" data-hold-key="a">A 左回頭</button>
+          <button class="control-btn" data-hold-key="s">S 逆噴射</button>
+          <button class="control-btn" data-hold-key="d">D 右回頭</button>
+        </div>
+        <div class="mobile-actions">
+          <button class="control-btn action" data-hold-key="e">E 採掘</button>
+          <button class="control-btn action" data-hold-key="space">Space レーザー</button>
+          <button class="control-btn" data-hold-key="z">Z ズーム+</button>
+          <button class="control-btn" data-hold-key="x">X ズーム-</button>
+        </div>
+      </section>
+      <footer class="controls">
+        <span>推進: W/S</span>
+        <span>回頭: A/D</span>
+        <span>採掘ドリル: E</span>
+        <span>レーザー: Space</span>
+        <span>視点拡縮: Z/X</span>
+        <span>照準: マウス</span>
+        <span>スマホ: 画面下ボタン + キャンバスタッチ</span>
+      </footer>
+    </main>
+
+    <aside class="panel right-panel">
+      <div class="section">
+        <h2>イベントログ</h2>
+        <div id="log"></div>
+      </div>
+      <div class="section">
+        <h2>レシピ</h2>
+        <div id="recipes"></div>
+      </div>
+      <div class="section">
+        <h2>ゲーム進捗</h2>
+        <div id="progress"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
